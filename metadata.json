@@ -1,0 +1,6 @@
+{
+  "name": "Opération SANTA-GPT — Escape Game Cyber-Noël",
+  "description": "Escape game pédagogique Cyber-Noël à parcours ramifiés (Bac Général & Lycée Pro) avec énigmes de quarantaine en cas d'échec, podium des 3 binômes les plus rapides et export HTML autonome pour GitHub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
