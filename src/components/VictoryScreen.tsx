@@ -130,8 +130,8 @@ export const VictoryScreen: React.FC<VictoryScreenProps> = ({
             </h1>
             <p className="text-sm sm:text-base text-slate-300 mt-2 max-w-[68ch]">
               {isTimeout
-                ? 'Le traîneau n’a pas encore décollé dans les 38 minutes imparties. Analysez vos pare-feu franchis et tentez un nouveau chrono !'
-                : 'Grâce à vos réflexes de pilotes (RGPD, vérification des sources, méthode RACTIF et création responsable), SANTA-GPT est réparé et le traîneau vient de décoller.'}
+                ? `Le traîneau n’a pas encore décollé dans les ${Math.max(1, Math.round(state.totalDurationSeconds / 60))} minutes imparties. Analysez vos pare-feu franchis et tentez un nouveau chrono !`
+                : 'Grâce à vos réflexes de pilotes (RGPD, vérification des sources, débat Steelman à l’oral, méthode RACTIF et création responsable), SANTA-GPT est réparé et le traîneau vient de décoller.'}
             </p>
           </div>
 
@@ -213,6 +213,71 @@ export const VictoryScreen: React.FC<VictoryScreenProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Ready-to-Present Steelman Oral Argument Sheet (if completed in FW2) */}
+        {(state.steelmanOral.thesis.trim().length > 0 ||
+          state.steelmanOral.steelmanCounter.trim().length > 0) && (
+          <div className="p-5 rounded-xl bg-[#07111F]/88 border border-[#38BDF8]/35 flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                  Synthèse prête pour votre passage à l’oral · Effet Steelman
+                </div>
+                <h2 className="font-[Montserrat] font-bold text-base text-white">
+                  Votre argumentaire oral en 3 temps (Pare-feu 2)
+                </h2>
+              </div>
+              <span className="px-2.5 py-1 rounded bg-[#162E4D] border border-sky-200/20 text-xs font-bold text-amber-200">
+                Position :{' '}
+                {state.steelmanOral.stance === 'pour'
+                  ? 'Pour'
+                  : state.steelmanOral.stance === 'contre'
+                    ? 'Contre'
+                    : 'Nuancé / Encadré'}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+              <div className="p-3 rounded-lg bg-[#11243E]/75 border border-sky-200/12">
+                <div className="font-bold text-sky-300 mb-1">1 · Notre thèse</div>
+                <p className="text-slate-200 leading-relaxed">{state.steelmanOral.thesis}</p>
+              </div>
+              <div className="p-3 rounded-lg bg-[#11243E]/75 border border-[#F4B400]/25">
+                <div className="font-bold text-[#F4B400] mb-1">2 · Contre-argument Steelman</div>
+                <p className="text-slate-200 leading-relaxed">
+                  {state.steelmanOral.steelmanCounter}
+                </p>
+              </div>
+              <div className="p-3 rounded-lg bg-[#11243E]/75 border border-emerald-400/25">
+                <div className="font-bold text-[#34D399] mb-1">3 · Réfutation / Nuance orale</div>
+                <p className="text-slate-200 leading-relaxed">
+                  {state.steelmanOral.oralRebuttal}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Validated Ultimate Prompt Synthesis (FW4) */}
+        {state.ultimatePromptFw4.trim().length > 0 && (
+          <div className="p-5 rounded-xl bg-[#07111F]/88 border border-[#F4B400]/40 flex flex-col gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#F4B400]">
+                  Dernier test avant décollage · Prompt Ultime validé (Pare-feu 4)
+                </div>
+                <h2 className="font-[Montserrat] font-bold text-base text-white">
+                  Votre prompt complet « bien réviser avec l’IA »
+                </h2>
+              </div>
+              <span className="px-2.5 py-1 rounded bg-[#1E8A5B]/20 border border-[#34D399]/50 text-xs font-bold text-[#6EE7B7]">
+                RACTIF · Mot-graine · Steelman · Sobre · Sources
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed bg-[#11243E]/70 p-3.5 rounded-lg border border-sky-200/12">
+              {state.ultimatePromptFw4}
+            </p>
+          </div>
+        )}
 
         {/* Route Map & Tamper-Resistant Victory Code */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">

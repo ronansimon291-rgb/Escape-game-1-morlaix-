@@ -123,7 +123,30 @@ export function deserializeGameSession(
         3: { ...(rawFws[3] as FirewallProgress) },
         4: { ...(rawFws[4] as FirewallProgress) },
       },
+      steelmanPrompt: typeof s.steelmanPrompt === 'string' ? s.steelmanPrompt : '',
+      metaPromptFw3: typeof s.metaPromptFw3 === 'string' ? s.metaPromptFw3 : '',
       draftPromptRactif: typeof s.draftPromptRactif === 'string' ? s.draftPromptRactif : '',
+      steelmanOral:
+        s.steelmanOral && typeof s.steelmanOral === 'object'
+          ? {
+              stance:
+                s.steelmanOral.stance === 'pour' ||
+                s.steelmanOral.stance === 'contre' ||
+                s.steelmanOral.stance === 'nuance'
+                  ? s.steelmanOral.stance
+                  : 'nuance',
+              thesis: typeof s.steelmanOral.thesis === 'string' ? s.steelmanOral.thesis : '',
+              steelmanCounter:
+                typeof s.steelmanOral.steelmanCounter === 'string'
+                  ? s.steelmanOral.steelmanCounter
+                  : '',
+              oralRebuttal:
+                typeof s.steelmanOral.oralRebuttal === 'string' ? s.steelmanOral.oralRebuttal : '',
+            }
+          : base.steelmanOral,
+      aiComparisonNote: typeof s.aiComparisonNote === 'string' ? s.aiComparisonNote : '',
+      ultimatePromptFw4: typeof s.ultimatePromptFw4 === 'string' ? s.ultimatePromptFw4 : '',
+      signalSlogan: typeof s.signalSlogan === 'string' ? s.signalSlogan : '',
       wallSubmittedFw3: Boolean(s.wallSubmittedFw3),
       wallSubmittedFw4: Boolean(s.wallSubmittedFw4),
       selectedCreativeOption:

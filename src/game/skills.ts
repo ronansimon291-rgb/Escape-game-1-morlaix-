@@ -32,7 +32,7 @@ export const COMPETENCE_DOMAINS: CompetenceDomain[] = [
     difficultyLabel: 'Facile',
     crcnDomain: 'CRCN / Pix · Domaine 4 (Sécurité) & Domaine 1 (Information)',
     keyTakeaway:
-      'On ne saisit jamais de donnée personnelle dans une IA publique, et on sait distinguer les IA étroites réelles de la science-fiction.',
+      'On ne saisit jamais de donnée personnelle dans une IA publique, on sait distinguer IA étroite et IA générale (AGI), et on privilégie un moteur de recherche classique pour une recherche factuelle simple.',
     skills: [
       {
         id: 's1-rgpd-filter',
@@ -52,17 +52,25 @@ export const COMPETENCE_DOMAINS: CompetenceDomain[] = [
       },
       {
         id: 's1-narrow-agi',
-        label: 'Distinguer IA étroite (Narrow AI) et IA générale (AGI)',
+        label: 'Prouver la différence entre IA étroite (Narrow AI) et IA générale (AGI)',
         detail:
-          'Expliquer pourquoi les IA actuelles (Shazam, LLM) sont spécialisées alors que l’AGI n’existe pas aujourd’hui.',
-        scope: 'general',
+          'Classer correctement des cas concrets en sachant que même les chatbots actuels (ChatGPT, Gemini, Mistral) restent des IA étroites sans conscience, tandis que l’AGI n’existe pas aujourd’hui.',
+        scope: 'all',
         crcnCode: 'Pix 1.3',
+      },
+      {
+        id: 's1-sobriety',
+        label: 'Choisir le bon outil (sobriété numérique) : l’IA n’est pas systématique',
+        detail:
+          'Privilégier un moteur de recherche classique pour une date ou un fait simple (moins énergivore, direct et sourcé) plutôt que d’interroger une IA générative par réflexe.',
+        scope: 'all',
+        crcnCode: 'Pix 5.2',
       },
       {
         id: 's1-pro-ml',
         label: 'Repérer l’apprentissage machine en contexte professionnel',
         detail:
-          'Identifier des usages concrets du Machine Learning en atelier, logistique ou commerce (tri visuel, reconnaissance audio).',
+          'Identifier des usages concrets d’IA étroite en atelier, logistique ou commerce (tri visuel, reconnaissance audio).',
         scope: 'pro',
         crcnCode: 'Pix 1.3',
       },
@@ -104,19 +112,27 @@ export const COMPETENCE_DOMAINS: CompetenceDomain[] = [
       },
       {
         id: 's2-gen-source',
-        label: 'Vérifier une référence historique ou académique à la source',
+        label: 'Vérifier une source primaire académique et appliquer le Steelman',
         detail:
-          'Corriger une hallucination sur Alan Turing (1950, revue Mind, Manchester) en cliquant réellement sur la source.',
+          'Retrouver la date et la revue exactes d’une publication historique sur source primaire sans se fier au résumé d’une IA, puis contre-argumenter avec la méthode Steelman.',
         scope: 'general',
         crcnCode: 'Pix 1.1',
       },
       {
         id: 's2-pro-norm',
-        label: 'Contrôler une norme de sécurité métier auprès d’organismes officiels',
+        label: 'Contrôler une règle RGPD ou sécurité métier auprès d’organismes officiels',
         detail:
-          'Vérifier la réglementation et le code couleur des extincteurs sur des sites de référence (INRS, Legifrance).',
+          'Vérifier les recommandations CNIL, INRS ou Legifrance plutôt que de croire une norme ou un numéro d’article inventé par un chatbot.',
         scope: 'pro',
         crcnCode: 'Pix 1.2',
+      },
+      {
+        id: 's2-steelman-oral',
+        label: 'Écrire un prompt Steelman anti-flatterie et préparer un argumentaire oral d’1 minute',
+        detail:
+          'Forcer l’IA à défendre l’argument adverse sans flatterie (« l’IA rend les devoirs inutiles »), distinguer Steelman et homme de paille, puis bâtir un pitch oral en 3 temps.',
+        scope: 'all',
+        crcnCode: 'Pix 2.4',
       },
       {
         id: 's2-detour',
@@ -140,17 +156,17 @@ export const COMPETENCE_DOMAINS: CompetenceDomain[] = [
     skills: [
       {
         id: 's3-ractif',
-        label: 'Structurer un prompt complet selon les 6 piliers RACTIF',
+        label: 'Rédiger un méta-prompt puis structurer un prompt complet selon les 6 piliers RACTIF',
         detail:
-          'Associer correctement Rôle, Action, Contexte, Ton, Instructions (contraintes) et Format attendu.',
+          'Demander d’abord à l’IA de co-construire un prompt RACTIF sur « bien réviser avec l’IA » (méta-prompt), puis assembler Rôle, Action, Contexte, Ton, Instructions et Format.',
         scope: 'all',
         crcnCode: 'Pix 3.1',
       },
       {
         id: 's3-verbs',
-        label: 'Éliminer les formulations trop vagues',
+        label: 'Éliminer les consignes vagues ou incitant à halluciner + mobiliser une technique avancée',
         detail:
-          'Bannir les consignes floues (« Fais / Résume », « Écris un truc ») au profit de verbes d’action précis (Hiérarchiser, Concevoir, Problématiser).',
+          'Bannir les 3 consignes piégeuses (« Fais-moi un truc bien », « Résume vite fait », « Invente 3 chiffres ») et renforcer son propre prompt avec Méta-prompt, Steelman, Mots-graines ou Few-shot.',
         scope: 'all',
         crcnCode: 'Pix 3.1',
       },
@@ -200,11 +216,19 @@ export const COMPETENCE_DOMAINS: CompetenceDomain[] = [
     skills: [
       {
         id: 's4-dilemmas',
-        label: 'Arbitrer 4 dilemmes complexes d’usage responsable de l’IA',
+        label: 'Auditer et corriger les 4 failles d’un brouillon IA avant diffusion',
         detail:
-          'Appliquer les bons réflexes : anonymisation en stage, contrôle d’un lien cassé (404), itération du prompt et intégrité scolaire.',
+          'Bloquer une fuite RGPD, retirer une source 404 inventée, rééquilibrer un biais unilatéral (Steelman) et imposer une relecture humaine responsable.',
         scope: 'all',
         crcnCode: 'Pix 4.3',
+      },
+      {
+        id: 's4-ultimate-prompt',
+        label: 'Synthétiser toutes les techniques dans un Prompt Ultime avant décollage',
+        detail:
+          'Écrire UN seul prompt sur « bien réviser avec l’IA » combinant RACTIF (5 piliers min.), un mot-graine précis sans verbe faible, un Steelman, une consigne sobre et une demande de sources.',
+        scope: 'all',
+        crcnCode: 'Pix 3.1',
       },
       {
         id: 's4-multimedia',
@@ -247,7 +271,7 @@ export const COMPETENCE_DOMAINS: CompetenceDomain[] = [
     difficultyLabel: 'Continu',
     crcnDomain: 'CRCN / Pix · Domaine 2 (Communication) & Domaine 5 (Environnement)',
     keyTakeaway:
-      'Réussir en moins de 38 minutes demande organisation en binôme, aisance en Split View et capacité à rebondir après une erreur.',
+      'Réussir en 45 minutes demande organisation en binôme, aisance en Split View, argumentation orale structurée et capacité à rebondir après une erreur.',
     skills: [
       {
         id: 'st-splitview',

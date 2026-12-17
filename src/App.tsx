@@ -9,6 +9,7 @@ import { RulesModal } from './components/RulesModal';
 import { SceneBackdrop } from './components/SceneBackdrop';
 import { TeacherPodiumModal } from './components/TeacherPodiumModal';
 import { TitleScreen } from './components/TitleScreen';
+import { ToolboxModal } from './components/ToolboxModal';
 import { VictoryScreen } from './components/VictoryScreen';
 import {
   DEFAULT_DIGIPAD_URL,
@@ -73,6 +74,10 @@ function loadSettings(): TeacherSettings {
       return {
         ...DEFAULT_TEACHER_SETTINGS,
         ...parsed,
+        totalMinutes:
+          typeof parsed.totalMinutes === 'number' && parsed.totalMinutes >= 40
+            ? parsed.totalMinutes
+            : DEFAULT_TEACHER_SETTINGS.totalMinutes,
         padletEnigme3Url: upgradeUrl(parsed.padletEnigme3Url),
         padletEnigme4Url: upgradeUrl(parsed.padletEnigme4Url),
         rewards:
@@ -107,6 +112,14 @@ function loadInitialSession(totalMinutes: number): {
       // ignore
     }
     clearStageDraft();
+    try {
+      params.delete('reset');
+      const remaining = params.toString();
+      const nextUrl = `${window.location.pathname}${remaining ? `?${remaining}` : ''}${window.location.hash}`;
+      window.history.replaceState({}, '', nextUrl);
+    } catch {
+      // ignore
+    }
   } else {
     try {
       const saved = deserializeGameSession(
@@ -143,6 +156,7 @@ export default function App() {
     initialSession.currentEntryId,
   );
   const [showRulesModal, setShowRulesModal] = useState(false);
+  const [showToolboxModal, setShowToolboxModal] = useState(false);
   const [showSkillsModal, setShowSkillsModal] = useState(false);
   const [showTeacherModal, setShowTeacherModal] = useState(false);
   const [celebration, setCelebration] = useState<{
@@ -298,6 +312,10 @@ export default function App() {
           setShowRulesModal(false);
           return;
         }
+        if (showToolboxModal) {
+          setShowToolboxModal(false);
+          return;
+        }
         if (showSkillsModal) {
           setShowSkillsModal(false);
           return;
@@ -320,7 +338,15 @@ export default function App() {
         return;
       }
 
-      if (inField || showRulesModal || showSkillsModal || showTeacherModal || celebration) return;
+      if (
+        inField ||
+        showRulesModal ||
+        showToolboxModal ||
+        showSkillsModal ||
+        showTeacherModal ||
+        celebration
+      )
+        return;
 
       if (state.phase === 'title' && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
@@ -341,7 +367,15 @@ export default function App() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [state.phase, showRulesModal, showSkillsModal, showTeacherModal, celebration, handleStart]);
+  }, [
+    state.phase,
+    showRulesModal,
+    showToolboxModal,
+    showSkillsModal,
+    showTeacherModal,
+    celebration,
+    handleStart,
+  ]);
 
   const handleCompleteMiniTask = (fwId: FirewallId) => {
     playGameSound('success', state.soundEnabled);
@@ -412,6 +446,7 @@ export default function App() {
           onTrackChange={(track: Track) => setState((prev) => ({ ...prev, track }))}
           onStart={handleStart}
           onOpenRules={() => setShowRulesModal(true)}
+          onOpenToolbox={() => setShowToolboxModal(true)}
           onOpenSkills={() => setShowSkillsModal(true)}
           onOpenTeacherPodium={() => setShowTeacherModal(true)}
         />
@@ -429,6 +464,7 @@ export default function App() {
             state={state}
             onToggleSound={() => setState((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }))}
             onOpenRules={() => setShowRulesModal(true)}
+            onOpenToolbox={() => setShowToolboxModal(true)}
             onOpenSkills={() => setShowSkillsModal(true)}
             onOpenPodium={() => setShowTeacherModal(true)}
             onPause={() => setState((prev) => ({ ...prev, phase: 'paused' }))}
@@ -448,8 +484,29 @@ export default function App() {
               onSubmitPassword={handleSubmitPassword}
               onUnlockHint={handleUnlockHint}
               onResolveRgpdTrap={handleResolveRgpdTrap}
+              onUpdateSteelmanPrompt={(value) =>
+                setState((prev) => ({ ...prev, steelmanPrompt: value }))
+              }
+              onUpdateMetaPrompt={(value) =>
+                setState((prev) => ({ ...prev, metaPromptFw3: value }))
+              }
               onUpdateDraftPrompt={(value) =>
                 setState((prev) => ({ ...prev, draftPromptRactif: value }))
+              }
+              onUpdateSteelmanOral={(patch) =>
+                setState((prev) => ({
+                  ...prev,
+                  steelmanOral: { ...prev.steelmanOral, ...patch },
+                }))
+              }
+              onUpdateAiComparisonNote={(value) =>
+                setState((prev) => ({ ...prev, aiComparisonNote: value }))
+              }
+              onUpdateUltimatePrompt={(value) =>
+                setState((prev) => ({ ...prev, ultimatePromptFw4: value }))
+              }
+              onUpdateSignalSlogan={(value) =>
+                setState((prev) => ({ ...prev, signalSlogan: value }))
               }
               onToggleWallSubmitted={(fwId, val) =>
                 setState((prev) =>
@@ -461,6 +518,7 @@ export default function App() {
               onSelectCreativeOption={(option: CreativeOptionId) =>
                 setState((prev) => ({ ...prev, selectedCreativeOption: option }))
               }
+              onOpenToolbox={() => setShowToolboxModal(true)}
             />
           )}
         </div>
@@ -488,6 +546,12 @@ export default function App() {
       />
 
       <RulesModal isOpen={showRulesModal} onClose={() => setShowRulesModal(false)} />
+
+      <ToolboxModal
+        isOpen={showToolboxModal}
+        currentFirewall={state.phase === 'playing' ? state.currentFirewall : undefined}
+        onClose={() => setShowToolboxModal(false)}
+      />
 
       <CompetenceSheetModal
         isOpen={showSkillsModal}

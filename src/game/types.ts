@@ -55,6 +55,13 @@ export interface FirewallProgress {
   lastError: string | null;
 }
 
+export interface SteelmanOralDraft {
+  stance: 'pour' | 'contre' | 'nuance';
+  thesis: string;
+  steelmanCounter: string;
+  oralRebuttal: string;
+}
+
 export interface GameState {
   phase: GamePhase;
   teamName: string;
@@ -66,7 +73,13 @@ export interface GameState {
   bonusSeconds: number;
   rgpdTrapStatus: 'untriggered' | 'resisted' | 'failed';
   selectedCreativeOption: CreativeOptionId | null;
+  steelmanPrompt: string;
+  metaPromptFw3: string;
   draftPromptRactif: string;
+  steelmanOral: SteelmanOralDraft;
+  aiComparisonNote: string;
+  ultimatePromptFw4: string;
+  signalSlogan: string;
   wallSubmittedFw3: boolean;
   wallSubmittedFw4: boolean;
   firewalls: Record<FirewallId, FirewallProgress>;

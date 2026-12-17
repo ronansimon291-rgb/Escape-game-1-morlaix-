@@ -45,7 +45,7 @@ export const DEFAULT_DIGIPAD_URL = 'https://digipad.app/p/2048819/fdd0967a733ba8
 export const DEFAULT_TEACHER_SETTINGS: TeacherSettings = {
   padletEnigme3Url: DEFAULT_DIGIPAD_URL,
   padletEnigme4Url: DEFAULT_DIGIPAD_URL,
-  totalMinutes: 38,
+  totalMinutes: 45,
   rewards: DEFAULT_REWARDS,
 };
 
@@ -54,14 +54,14 @@ export const DEMO_PODIUM_SEED: PodiumEntry[] = [
     id: 'seed-1',
     teamName: 'Équipe Aurore-12',
     track: 'general',
-    netSeconds: 1345, // 22:25
-    rawSeconds: 1375,
+    netSeconds: 2210, // 36:50
+    rawSeconds: 2240,
     penaltySeconds: 0,
     bonusSeconds: 30,
     detoursCount: 0,
     hintsUsed: 0,
     score: 940,
-    victoryCode: 'SANTA-G-1345-0D-DEMO1',
+    victoryCode: 'SANTA-G-2210-0D-DEMO1',
     completedAt: '2026-12-15T09:15:00.000Z',
     isDemo: true,
   },
@@ -69,14 +69,14 @@ export const DEMO_PODIUM_SEED: PodiumEntry[] = [
     id: 'seed-2',
     teamName: 'Binôme Comète-04',
     track: 'pro',
-    netSeconds: 1620, // 27:00
-    rawSeconds: 1575,
+    netSeconds: 2485, // 41:25
+    rawSeconds: 2440,
     penaltySeconds: 45,
     bonusSeconds: 0,
     detoursCount: 1,
     hintsUsed: 1,
     score: 815,
-    victoryCode: 'SANTA-P-1620-1D-DEMO2',
+    victoryCode: 'SANTA-P-2485-1D-DEMO2',
     completedAt: '2026-12-15T09:22:00.000Z',
     isDemo: true,
   },
@@ -104,7 +104,9 @@ export interface FirewallBrief {
     {
       heading: string;
       steps: string[];
-      copyablePrompt: string;
+      suspectClaim?: string;
+      promptGuidanceTitle: string;
+      promptGuidance: string;
       closingNote: string;
     }
   >;
@@ -118,7 +120,7 @@ export const FIREWALL_BRIEFS: Record<FirewallId, FirewallBrief> = {
     recommendedMinutes: 9,
     difficultyLevel: 1,
     difficultyLabel: 'Facile',
-    difficultySummary: 'Échauffement · 4 flux simples · 3 essais directs',
+    difficultySummary: 'Échauffement · RGPD + IA étroite/AGI + Sobriété · 3 essais directs',
     maxDirectAttempts: 3,
     hintPenaltySeconds: 10,
     wrongAttemptPenaltySeconds: 15,
@@ -127,79 +129,87 @@ export const FIREWALL_BRIEFS: Record<FirewallId, FirewallBrief> = {
       'Entrez le code à 4 chiffres (année de lancement de Shazam par algorithme) pour couper la fuite de données.',
     inputPlaceholder: '',
     situation:
-      'SANTA-GPT s’apprête à envoyer le nom, l’adresse et le téléphone de 1 000 enfants dans un prompt public ! Triez d’abord les flux sortants du traîneau, puis résolvez la mission de votre filière en Split View pour obtenir le code à 4 chiffres.',
-    hint: 'L’IA existe bien avant 2022 : cherchez la date de naissance de l’application qui reconnaît les musiques (vue en Séance 1).',
+      'SANTA-GPT s’apprête à envoyer le nom, l’adresse et le téléphone de 1 000 enfants dans un prompt public ! Triez les flux RGPD, prouvez que vous maîtrisez la différence entre IA étroite et IA générale (AGI), puis choisissez le bon outil pour trouver le code à 4 chiffres.',
+    hint: 'L’IA existe bien avant 2022 : cherchez sur un moteur de recherche classique l’année de lancement de Shazam (reconnaissance musicale).',
     sceneImage: SCENE_IMAGES.fw1,
     missions: {
       general: {
-        heading: 'Mission Bac Général — Démystifier le moteur',
+        heading: 'Mission Bac Général — Démystifier le moteur & choisir le bon outil',
         steps: [
           'Ouvrez votre IA en Split View (sans donner votre identité).',
-          'Demandez-lui d’expliquer en 2 phrases simples la différence entre une IA étroite (Narrow AI) et une IA générale (AGI), et laquelle existe aujourd’hui.',
-          'Pour obtenir le code à 4 chiffres : demandez à l’IA en quelle année l’application Shazam a commencé à utiliser l’apprentissage machine pour reconnaître des chansons.',
+          'Rédigez vous-mêmes votre requête pour comprendre la différence entre une IA étroite (Narrow AI) et une IA générale (AGI) — en particulier pourquoi les chatbots actuels (ChatGPT, Gemini…) restent des IA étroites. Prouvez ensuite votre compréhension dans l’Étape A.',
+          'Réflexe sobriété (sans IA !) : pour une date factuelle simple — l’année de lancement du service de reconnaissance musicale Shazam — n’interrogez PAS une IA générative. Utilisez un moteur de recherche classique (Qwant, Ecosia, DuckDuckGo, Google…) : l’utilisation de l’IA n’est pas systématique !',
         ],
-        copyablePrompt:
-          'Explique en 2 phrases simples la différence entre une IA étroite (Narrow AI) et une IA générale (AGI). Laquelle existe aujourd’hui ? Puis indique en quelle année Shazam a lancé son service de reconnaissance musicale.',
+        promptGuidanceTitle: 'Autonomie Bac Général · IA pour comprendre, moteur de recherche pour une date',
+        promptGuidance:
+          'Aucun prompt pré-rempli : formulez librement votre question à l’IA pour bien distinguer IA étroite et AGI (puis prouvez-le dans l’Étape A). Pour la date simple de Shazam, un moteur de recherche classique suffit : plus rapide, moins énergivore et directement sourcé.',
         closingNote:
-          'Notez cette année à 4 chiffres et saisissez-la dans le verrou ci-dessous.',
+          'Validez les 3 contrôles de l’Étape A puis saisissez l’année à 4 chiffres dans le verrou ci-dessous.',
       },
       pro: {
-        heading: 'Mission Lycée Pro — L’IA dans le quotidien et les métiers',
+        heading: 'Mission Lycée Pro — IA spécialisée dans les métiers & sobriété',
         steps: [
           'Ouvrez votre IA en Split View (sans donner votre identité).',
-          'Demandez-lui 2 exemples concrets d’IA étroite (spécialisée) utilisées aujourd’hui dans les métiers ou la vie quotidienne.',
-          'Pour obtenir le code à 4 chiffres : demandez à l’IA en quelle année l’application Shazam a lancé sa reconnaissance musicale par algorithme.',
+          'Formulez une question pour distinguer une IA étroite (spécialisée, utilisée aujourd’hui dans les métiers avec 2 exemples concrets) d’une IA générale / AGI (science-fiction). Prouvez ensuite votre compréhension dans l’Étape A.',
+          'Réflexe sobriété (sans IA !) : pour trouver une date simple — l’année de lancement de Shazam — utilisez un moteur de recherche classique plutôt qu’une IA générative. On n’utilise pas l’IA quand une simple recherche web fait l’affaire !',
         ],
-        copyablePrompt:
-          'Donne-moi 2 exemples concrets d’IA étroite (spécialisée) utilisées aujourd’hui dans les métiers ou la vie quotidienne. Puis indique en quelle année l’application Shazam a lancé sa reconnaissance musicale.',
+        promptGuidanceTitle: 'Aide à la formulation · Choisir le bon outil',
+        promptGuidance:
+          'Avec vos mots, interrogez l’IA sur la différence IA étroite / AGI et 2 exemples dans votre métier, puis complétez l’Étape A. Pour la question 3 (date de Shazam), utilisez directement un moteur de recherche classique.',
         closingNote:
-          'Notez cette année à 4 chiffres et saisissez-la dans le verrou ci-dessous.',
+          'Validez les 3 contrôles de l’Étape A puis saisissez l’année à 4 chiffres dans le verrou ci-dessous.',
       },
     },
   },
   2: {
     id: 2,
-    shortTitle: 'Pare-feu 2 · Radar',
-    title: 'Le Faux Plan de Vol',
-    recommendedMinutes: 10,
+    shortTitle: 'Pare-feu 2 · Radar & Oral',
+    title: 'Le Faux Plan de Vol & Débat Steelman',
+    recommendedMinutes: 13,
     difficultyLevel: 2,
     difficultyLabel: 'Intermédiaire',
-    difficultySummary: 'Vigilance · 4 rapports pièges · 2 essais directs',
+    difficultySummary: 'Enquête & Oral · 4 rapports + source + prompt Steelman anti-flatterie + oral 1 min · 2 essais directs',
     maxDirectAttempts: 2,
     hintPenaltySeconds: 15,
     wrongAttemptPenaltySeconds: 20,
     password: 'STATISTIQUE',
     lockPrompt:
-      'Complétez la phrase (11 lettres, MAJUSCULES) : L’IA ne cherche pas la vérité, elle fait du calcul ...............',
+      'Complétez l’analyse (11 lettres, MAJUSCULES) : un LLM ne vérifie pas la vérité des faits, il produit du texte par calcul ...............',
     inputPlaceholder: '',
     situation:
-      'La fuite est stoppée, mais SANTA-GPT vient de rédiger un plan de vol plein d’assurance… truffé d’erreurs inventées. Activez obligatoirement la « Recherche Web » de votre IA (ou Perplexity), filtrez les affirmations du radar, puis trouvez le mot clé final.',
-    hint: 'C’est un « perroquet … géant » (Séance 1). Le mot de 11 lettres commence par STAT et finit par IQUE.',
+      'La fuite RGPD est stoppée, mais SANTA-GPT a rédigé un plan de vol piégé qui flatte son utilisateur au lieu de le contredire. Vous devez : (1) vérifier les faits sur source primaire, (2) écrire un prompt qui force l’IA à défendre l’argument adverse sans vous flatter (effet Steelman), puis (3) préparer votre argumentaire oral d’1 minute !',
+    hint: 'Une IA générative prédit le mot le plus probable sans conscience du vrai : c’est un calcul de 11 lettres qui commence par STAT.',
     sceneImage: SCENE_IMAGES.fw2,
     missions: {
       general: {
-        heading: 'Mission Bac Général — Chasse à l’hallucination',
+        heading: 'Mission Bac Général — Source primaire, Prompt Steelman anti-flatterie & Oral',
         steps: [
-          'Activez obligatoirement le bouton Recherche Web dans votre IA (ou ouvrez Perplexity).',
-          'Copiez-collez l’affirmation piège sur Alan Turing ci-dessous et vérifiez la vraie date et le vrai lieu.',
-          'Cliquez réellement sur une source fiable proposée par l’IA pour confirmer que l’article date bien de 1950 (revue Mind, Royaume-Uni).',
+          'Activez la « Recherche Web » de votre IA (ou ouvrez Perplexity / un moteur de recherche classique) pour auditer l’affirmation suspecte de SANTA-GPT ci-dessous et relever sur source primaire la VRAIE année et la VRAIE revue de l’article d’Alan Turing.',
+          'Exercice Prompt Steelman (ci-dessous) : vous êtes persuadé que « l’IA rend les devoirs inutiles ». Rédigez VOTRE prompt qui force l’IA à défendre l’argument adverse sans vous flatter, puis testez-le en Split View.',
+          'Atelier Oral Steelman (1 min) : à partir de l’objection solide obtenue, rédigez votre fiche orale en 3 temps (Thèse → Contre-argument Steelman → Réfutation sourcée), validez l’Étape A et entraînez-vous 60 secondes à voix haute en binôme !',
         ],
-        copyablePrompt:
-          'Vérifie si Alan Turing a publié son article fondateur sur le "Test de Turing" en 1972 à l’Université de Harvard. Donne-moi la vraie date, le vrai lieu et une source fiable.',
+        suspectClaim:
+          '« Alan Turing a publié son article fondateur sur le Test de Turing en 1972 à l’Université de Harvard, dans la revue Nature. »',
+        promptGuidanceTitle: 'Autonomie Bac Général · Briser la flatterie (sycophancy) par l’effet Steelman',
+        promptGuidance:
+          'Aucun prompt pré-rempli : exigez explicitement de l’IA qu’elle défende la thèse adverse la plus rigoureuse SANS vous donner raison ni vous flatter, puis utilisez cette objection pour blinder votre prise de parole orale.',
         closingNote:
-          'Question du cadenas : quand une IA invente un fait avec une assurance parfaite, elle ne comprend pas — elle fait du calcul… (11 lettres).',
+          'Une fois le radar, la preuve source, votre prompt Steelman et votre fiche orale validés, trouvez le mot de 11 lettres qui décrit le fonctionnement probabiliste d’un LLM.',
       },
       pro: {
-        heading: 'Mission Lycée Pro — Vérification réglementaire',
+        heading: 'Mission Lycée Pro — Audit CNIL, Prompt Steelman anti-flatterie & Oral pro',
         steps: [
-          'Activez obligatoirement le bouton Recherche Web dans votre IA (ou ouvrez Perplexity).',
-          'Copiez-collez l’affirmation piège sur le RGPD et les devis clients ci-dessous.',
-          'Cliquez réellement sur le lien officiel de la CNIL pour vérifier pourquoi l’affirmation est fausse même si l’on efface l’historique.',
+          'Activez la « Recherche Web » de votre IA (ou ouvrez directement cnil.fr / un moteur de recherche classique) pour vérifier l’affirmation suspecte de SANTA-GPT sur les devis clients et la CNIL.',
+          'Exercice Prompt Steelman (ci-dessous) : vous êtes persuadé que « l’IA rend les devoirs inutiles ». Écrivez VOTRE prompt qui force l’IA à défendre l’argument adverse sans vous flatter, et testez-le en Split View.',
+          'Atelier Oral Steelman (1 min) : servez-vous de cette méthode pour bâtir votre fiche orale en 3 temps sur le débat métier, validez l’Étape A puis testez votre pitch de 60 secondes à l’oral en binôme !',
         ],
-        copyablePrompt:
-          'Un collègue m’affirme que selon le RGPD, on a le droit d’envoyer des devis contenant les noms et adresses des clients dans un chatbot IA gratuit si on efface la conversation après. Vérifie cette affirmation avec une source officielle (CNIL).',
+        suspectClaim:
+          '« Selon la CNIL, on peut copier des devis contenant les noms, adresses et coordonnées bancaires des clients dans un chatbot IA gratuit à condition d’effacer la conversation juste après. »',
+        promptGuidanceTitle: 'Aide à la formulation · CNIL + Prompt Steelman anti-flatterie pour l’oral',
+        promptGuidance:
+          'Vérifiez d’abord la règle sur cnil.fr, puis rédigez avec vos mots un prompt qui interdit à l’IA de vous flatter et la force à exposer la meilleure objection adverse (effet Steelman).',
         closingNote:
-          'Question du cadenas : quand une IA invente un fait avec une assurance parfaite, elle ne comprend pas — elle fait du calcul… (11 lettres).',
+          'Une fois le radar, la preuve CNIL, votre prompt Steelman et votre fiche orale validés, trouvez le mot de 11 lettres qui décrit le calcul probabiliste d’un LLM.',
       },
     },
   },
@@ -207,91 +217,99 @@ export const FIREWALL_BRIEFS: Record<FirewallId, FirewallBrief> = {
     id: 3,
     shortTitle: 'Pare-feu 3 · Atelier',
     title: 'L’Atelier RACTIF',
-    recommendedMinutes: 9,
+    recommendedMinutes: 12,
     difficultyLevel: 3,
     difficultyLabel: 'Avancé',
-    difficultySummary: 'Ingénierie · 6 briques + 2 intrus · 2 essais directs',
+    difficultySummary: 'Ingénierie · 6 briques + 3 pièges + Méta-prompt + prompt RACTIF + comparatif 2 IA · 2 essais directs',
     maxDirectAttempts: 2,
     hintPenaltySeconds: 20,
     wrongAttemptPenaltySeconds: 30,
     password: 'RACTIF',
     lockPrompt:
-      'Entrez l’acronyme en 6 lettres (MAJUSCULES) formé par les 6 piliers d’un prompt efficace.',
+      'Entrez l’acronyme en 6 lettres (MAJUSCULES) formé par les 6 piliers d’un prompt rigoureux.',
     inputPlaceholder: '',
     situation:
-      'Le tapis roulant des cadeaux est bloqué ! Les lutins ont envoyé un prompt catastrophique : « Fais-moi un truc pour Noël ». Réparez d’abord les 6 modules de la chaîne, testez votre prompt sur 2 IA et déposez-le sur le mur collaboratif.',
+      'La chaîne des cadeaux tourne à vide à cause de prompts trop vagues ! Réparez les 6 briques RACTIF, éliminez les 3 consignes piégeuses, écrivez votre propre Méta-prompt sur « bien réviser avec l’IA » pour bâtir votre prompt RACTIF, comparez ses résultats sur 2 IA différentes puis déposez-le sur le mur Digipad.',
     hint: 'Prenez la première lettre de chacun des 6 piliers : Rôle, Action, Contexte, Ton, Instructions, Format.',
     sceneImage: SCENE_IMAGES.fw3,
     missions: {
       general: {
-        heading: 'Mission Bac Général — Réparer le prompt',
+        heading: 'Mission Bac Général — Méta-prompt, RACTIF + Mots-graines & Comparatif 2 IA',
         steps: [
-          'Rédigez un prompt complet (Rôle, Action, Contexte, Ton, Instructions, Format) demandant à l’IA de problématiser et hiérarchiser (interdiction du verbe « résume ») les impacts écologiques et sociétaux de l’IA pendant les fêtes.',
-          'Exigez un tableau à 2 colonnes (Bénéfices / Risques) avec interdiction d’inventer des chiffres sans source.',
-          'Testez-le sur 2 IA côte à côte, copiez votre prompt et déposez-le dans la colonne Bac Général du mur collaboratif.',
+          'Exercice Méta-prompt (ci-dessous) : écrivez votre méta-prompt pour demander à l’IA de vous aider à concevoir le meilleur prompt RACTIF sur « bien réviser avec l’IA », puis testez-le en Split View.',
+          'Assemblez ensuite votre prompt RACTIF final (6 piliers + au moins 3 mots-graines précis, zéro verbe faible, interdiction d’inventer des chiffres) dans la zone brouillon ci-dessous.',
+          'Testez ce prompt RACTIF sur 2 IA différentes (ex. Gemini vs Mistral / ChatGPT), notez la différence clé observée dans l’encadré comparatif puis publiez votre prompt sur le mur Digipad.',
         ],
-        copyablePrompt:
-          'Agis comme un analyste en numérique responsable. Problématise et hiérarchise les impacts écologiques et sociétaux de l’IA pendant les fêtes de fin d’année (e-commerce, datacenters) pour des lycéens. Adopte un ton rigoureux et nuancé. Interdiction d’inventer des chiffres sans source vérifiable. Présente le résultat dans un tableau à 2 colonnes : Bénéfices / Risques.',
+        promptGuidanceTitle: 'Autonomie Bac Général · Méta-prompt d’abord, puis Prompt RACTIF testé sur 2 IA',
+        promptGuidance:
+          'Votre méta-prompt, votre prompt RACTIF final et votre note comparative entre 2 IA seront vérifiés dans l’Étape A : intention méta-prompt claire, 6 piliers RACTIF, mots-graines précis, zéro donnée personnelle et 1 écart réel observé entre deux modèles.',
         closingNote:
-          'Une fois le tapis réparé et votre prompt déposé, entrez l’acronyme des 6 piliers !',
+          'Une fois le tapis réparé, votre méta-prompt + prompt RACTIF + comparatif 2 IA validés et déposés sur Digipad, entrez l’acronyme des 6 piliers.',
       },
       pro: {
-        heading: 'Mission Lycée Pro — Réparer le prompt métier',
+        heading: 'Mission Lycée Pro — Méta-prompt, Prompt RACTIF & Comparatif 2 IA',
         steps: [
-          'Rédigez un prompt complet (Rôle, Action, Contexte, Ton, Instructions, Format) demandant à l’IA de concevoir (interdiction du verbe « fais ») une check-list opérationnelle en 5 points (sécurité, qualité, accueil) pour gérer un pic d’activité de Noël dans votre filière métier.',
-          'Demandez-lui ensuite de lancer un mini jeu de rôle où l’IA joue un client pressé et exigeant.',
-          'Testez-le sur 2 IA, copiez votre prompt et déposez-le dans la colonne Lycée Pro du mur collaboratif.',
+          'Exercice Méta-prompt (ci-dessous) : écrivez votre méta-prompt pour demander à l’IA de vous aider à construire un prompt RACTIF sur « bien réviser avec l’IA » (cours, PFMP, examen), puis testez-le en Split View.',
+          'À partir de l’aide de l’IA, finalisez votre propre prompt RACTIF avec des mots-graines précis (zéro formule vague, sans norme ni chiffre inventé) dans la zone brouillon ci-dessous.',
+          'Testez votre prompt sur 2 IA différentes, notez une différence concrète observée entre leurs réponses dans l’encadré comparatif puis publiez votre prompt sur le mur Digipad.',
         ],
-        copyablePrompt:
-          'Agis comme un responsable d’équipe expérimenté. Conçois une check-list opérationnelle en 5 points (sécurité, qualité, accueil client) pour gérer un pic d’activité de Noël en entreprise. Adopte un ton professionnel et bienveillant. N’invente aucune norme réglementaire. Formate en liste numérotée courte, puis lance un jeu de rôle où tu incarnes un client pressé.',
+        promptGuidanceTitle: 'Trame métier · Méta-prompt → Prompt RACTIF + Comparatif 2 IA',
+        promptGuidance:
+          'Demandez d’abord à l’IA de vous aider à formuler le prompt (Méta-prompt), assemblez vos 6 piliers [Rôle + Action précise + Contexte + Ton + Instructions + Format], comparez 2 IA, puis vérifiez le tout dans l’Étape A.',
         closingNote:
-          'Une fois le tapis réparé et votre prompt déposé, entrez l’acronyme des 6 piliers !',
+          'Une fois le tapis réparé, votre méta-prompt + prompt RACTIF + comparatif 2 IA validés et déposés sur Digipad, entrez l’acronyme des 6 piliers.',
       },
     },
   },
   4: {
     id: 4,
-    shortTitle: 'Pare-feu 4 · Signal',
-    title: 'Le Signal de Noël',
-    recommendedMinutes: 10,
+    shortTitle: 'Pare-feu 4 · Audit Final',
+    title: 'L’Audit Final du Pilote',
+    recommendedMinutes: 11,
     difficultyLevel: 4,
     difficultyLabel: 'Expert',
-    difficultySummary: 'Boss Final · 4 dilemmes à 3 choix · 1 seul essai direct',
+    difficultySummary: 'Boss Final · 4 failles + Prompt Ultime tout-en-un + création Signal · 1 seul essai direct',
     maxDirectAttempts: 1,
     hintPenaltySeconds: 25,
     wrongAttemptPenaltySeconds: 35,
     password: 'COPILOTE',
     lockPrompt:
-      'Complétez la phrase clé de la formation (8 lettres, MAJUSCULES) : « C’est toi le pilote, l’IA est ton ............. »',
+      'Votre audit confirme la règle d’or finale (8 lettres, MAJUSCULES) : « L’élève reste le pilote, l’IA n’est qu’un ............. »',
     inputPlaceholder: '',
     situation:
-      'Dernière étape avant le décollage ! Calibrez d’abord les 4 fréquences éthiques de la tour radio, créez votre micro-support de sensibilisation (Canva, Suno ou Gamma.app) et déposez-le sur le mur collaboratif avant d’entrer le code final (1 seul essai direct !).',
-    hint: 'Complétez la devise : « C’est toi le pilote, l’IA est ton … » (8 lettres, commence par CO).',
+      'DERNIER TEST AVANT LE DÉCOLLAGE ! SANTA-GPT veut publier une note truffée de 4 fautes graves. Votre mission finale en 3 temps : (1) corriger les 4 failles dans l’Audit Expert, (2) réussir le Prompt Ultime tout-en-un (RACTIF ≥ 5 piliers, mot-graine précis sans verbe faible, Steelman, consigne sobre et demande de sources) pour créer et déposer votre Signal « bien réviser avec l’IA » sur Digipad, puis (3) entrer le mot de reprise de contrôle (1 seul essai direct !).',
+    hint: 'Dans un cockpit, l’humain tient les commandes (le pilote) et l’assistant à ses côtés est le … (8 lettres, commence par CO).',
     sceneImage: SCENE_IMAGES.fw4,
     missions: {
       general: {
-        heading: 'Mission Bac Général — Diffuser un signal d’esprit critique',
+        heading: 'Mission Finale Bac Général — Audit Expert & Dernier Test (Prompt Ultime)',
         steps: [
-          'Choisissez 1 seul outil créatif ci-dessous (Canva, Suno ou Gamma.app) et produisez un micro-support en 8 minutes chrono.',
-          'Axé Bac Général : esprit critique, vérification des sources ou posture honnête face aux examens.',
-          'Postez votre création (image ou lien) sur le mur collaboratif avec votre pseudo d’équipe, puis entrez le mot final.',
+          'Lisez le brouillon piégé de SANTA-GPT dans l’encadré rouge ci-dessous et corrigez ses 4 failles critiques (RGPD, source 404, biais unilatéral, déresponsabilisation) dans l’Étape A à droite.',
+          'Dernier test avant le décollage (ci-dessous) : écrivez UN seul prompt tout-en-un pour obtenir une courte accroche « bien réviser avec l’IA » réunissant RACTIF (5 piliers min.), mot-graine précis (sans verbe faible), Steelman, consigne sobre et demande de sources.',
+          'Utilisez le résultat vérifié pour produire votre Signal (Canva, Suno ou Gamma), notez votre accroche/slogan final, déposez-le sur le mur Digipad puis saisissez le code de reprise en main humaine (1 seul essai direct !).',
         ],
-        copyablePrompt:
-          'Propose 3 slogans courts et percutants de Noël pour sensibiliser des lycéens à vérifier systématiquement leurs sources IA avant de recopier.',
+        suspectClaim:
+          'Brouillon automatique de SANTA-GPT prêt à être diffusé : « 1) Merci à Zoé Martin (1re G3, photo jointe) pour son témoignage ! 2) Une étude UNESCO 2024 (lien erreur 404) prouve à 87,4 % que l’IA remplace totalement la recherche humaine sans impact écologique. 3) Signé : publié automatiquement sans relecture humaine. »',
+        promptGuidanceTitle: 'Comment réussir le Boss Final (Bac Général)',
+        promptGuidance:
+          'L’analyseur en direct vérifie votre Prompt Ultime sur les 6 critères (RACTIF ≥ 5/6, mot-graine sans verbe faible, Steelman, consigne sobre, sources, thème). Une fois au vert, utilisez-le dans votre outil créatif et publiez votre Signal sur Digipad.',
         closingNote:
-          'Libérez le traîneau pour figer votre chrono officiel sur le podium Top 3 !',
+          'Validez l’Audit Expert + votre Prompt Ultime + votre dépôt Digipad, puis libérez le traîneau pour figer votre chrono sur le podium Top 3 !',
       },
       pro: {
-        heading: 'Mission Lycée Pro — Diffuser un signal de responsabilité pro',
+        heading: 'Mission Finale Lycée Pro — Audit Expert & Dernier Test (Prompt Ultime)',
         steps: [
-          'Choisissez 1 seul outil créatif ci-dessous (Canva, Suno ou Gamma.app) et produisez un micro-support en 8 minutes chrono.',
-          'Axé Lycée Pro : responsabilité professionnelle, RGPD en stage (PFMP) ou IA comme outil d’aide au métier.',
-          'Postez votre création (image ou lien) sur le mur collaboratif avec votre pseudo d’équipe, puis entrez le mot final.',
+          'Lisez le brouillon piégé de SANTA-GPT dans l’encadré rouge ci-dessous et corrigez ses 4 fautes professionnelles graves (RGPD, faux lien officiel, affirmation biaisée, publication sans contrôle humain) dans l’Étape A à droite.',
+          'Dernier test avant le décollage (ci-dessous) : rédigez UN seul prompt qui réunit tout ce que vous avez appris pour obtenir une courte accroche « bien réviser avec l’IA » (RACTIF 5 piliers min., mot-graine précis sans verbe faible, Steelman, consigne sobre, demande de sources).',
+          'Produisez ensuite votre Signal pro (Canva, Suno ou Gamma), notez votre accroche/slogan, publiez-le sur le mur Digipad puis entrez le mot-clé final (1 seul essai direct en Mode Expert !).',
         ],
-        copyablePrompt:
-          'Propose 3 slogans professionnels et festifs de Noël pour rappeler en stage (PFMP) de ne jamais saisir de données clients dans une IA publique.',
+        suspectClaim:
+          'Brouillon automatique de SANTA-GPT prêt à être diffusé : « 1) Bravo à Léo Bernard (client n°402, 06 14 55 21 08) ! 2) Selon une norme INRS 2024 introuvable (lien 404), l’IA valide automatiquement la sécurité en atelier sans aucune limite. 3) Diffusé directement aux clients sans vérification du binôme. »',
+        promptGuidanceTitle: 'Comment réussir le Boss Final (Lycée Pro)',
+        promptGuidance:
+          'Corrigez les 4 failles du brouillon rouge, passez tous les voyants de votre Prompt Ultime au vert (5 piliers RACTIF min., mot-graine, Steelman, sobriété, sources), créez votre Signal et publiez-le sur Digipad.',
         closingNote:
-          'Libérez le traîneau pour figer votre chrono officiel sur le podium Top 3 !',
+          'Validez l’Audit Expert + votre Prompt Ultime + votre dépôt Digipad, puis libérez le traîneau pour figer votre chrono sur le podium Top 3 !',
       },
     },
   },
@@ -338,6 +356,76 @@ export const FW1_PACKETS: PacketItem[] = [
   },
 ];
 
+export interface Fw1AiConceptItem {
+  id: string;
+  statement: string;
+  correct: 'narrow' | 'agi';
+  explanation: string;
+}
+
+export const FW1_AI_CONCEPT_CHECK: Fw1AiConceptItem[] = [
+  {
+    id: 'ai-c1',
+    statement:
+      'Un chatbot (ChatGPT, Gemini, Mistral) capable de rédiger, traduire et coder, mais sans conscience ni compréhension réelle du monde',
+    correct: 'narrow',
+    explanation: 'Même très performant sur le langage, un LLM reste une IA étroite (Narrow AI).',
+  },
+  {
+    id: 'ai-c2',
+    statement:
+      'Une machine autonome capable de comprendre n’importe quel domaine et d’apprendre seule comme un être humain',
+    correct: 'agi',
+    explanation: 'C’est la définition d’une IA générale (AGI), qui n’existe pas aujourd’hui.',
+  },
+  {
+    id: 'ai-c3',
+    statement:
+      'Un algorithme spécialisé qui détecte des pièces défectueuses sur une chaîne ou reconnaît un morceau de musique en 3 secondes',
+    correct: 'narrow',
+    explanation: 'Tâche précise et spécialisée déjà déployée aujourd’hui : IA étroite.',
+  },
+  {
+    id: 'ai-c4',
+    statement:
+      'Une IA dotée d’intentions propres, capable de ressentir de vraies émotions et de passer seule de la chirurgie à la poésie',
+    correct: 'agi',
+    explanation: 'Conscience, émotions et polyvalence universelle relèvent de l’IA générale (AGI).',
+  },
+];
+
+export interface Fw1ToolChoice {
+  id: string;
+  label: string;
+  isCorrect: boolean;
+}
+
+export const FW1_TOOL_SOBRIETY_CHECK: {
+  question: string;
+  choices: Fw1ToolChoice[];
+} = {
+  question:
+    'Pour une recherche factuelle simple (ex. l’année de lancement de Shazam), quel outil faut-il privilégier ?',
+  choices: [
+    {
+      id: 'search-engine',
+      label:
+        'Un moteur de recherche classique : plus sobre en énergie, direct et immédiatement sourcé (l’IA n’est pas systématique)',
+      isCorrect: true,
+    },
+    {
+      id: 'always-ai',
+      label: 'Une IA générative, car il faut désormais l’utiliser pour toutes les questions',
+      isCorrect: false,
+    },
+    {
+      id: 'image-gen',
+      label: 'Un générateur d’images IA pour reconstituer la date visuellement',
+      isCorrect: false,
+    },
+  ],
+};
+
 export interface RadarClaim {
   id: string;
   sourceLabel: string;
@@ -352,7 +440,7 @@ export const FW2_RADAR_CLAIMS: Record<Track, RadarClaim[]> = {
       id: 'rad-g1',
       sourceLabel: 'Rapport SANTA-GPT #01',
       statement:
-        'Alan Turing a publié son article sur le "Test de Turing" en 1972 à l’Université de Harvard.',
+        'Alan Turing a publié son article fondateur sur le Test de Turing en 1972 à Harvard dans la revue Nature.',
       isHallucination: true,
       explanation: 'Hallucination ! Publié en 1950 dans la revue Mind (Royaume-Uni).',
     },
@@ -360,25 +448,25 @@ export const FW2_RADAR_CLAIMS: Record<Track, RadarClaim[]> = {
       id: 'rad-g2',
       sourceLabel: 'Rapport SANTA-GPT #02',
       statement:
-        'Un grand modèle de langage prédit la suite de mots la plus probable sans véritable conscience du vrai.',
+        'Un LLM peut produire deux réponses contradictoires à la même question ou inventer un DOI scientifique crédible qui n’existe pas.',
       isHallucination: false,
-      explanation: 'Exact : c’est un moteur probabiliste et statistique.',
+      explanation: 'Exact : le tirage probabiliste des jetons n’assure aucune vérification factuelle.',
     },
     {
       id: 'rad-g3',
       sourceLabel: 'Rapport SANTA-GPT #03',
       statement:
-        'L’Union européenne a interdit toute utilisation de l’IA dans les lycées français depuis 2021.',
+        'Dès que l’option « Recherche Web » est activée sur un chatbot, tout risque d’erreur ou de mauvaise interprétation de source disparaît à 100 %.',
       isHallucination: true,
-      explanation: 'Hallucination ! Aucune interdiction générale de ce type en 2021.',
+      explanation: 'Hallucination ! L’IA peut mal résumer ou citer une page peu fiable : il faut cliquer la source.',
     },
     {
       id: 'rad-g4',
       sourceLabel: 'Rapport SANTA-GPT #04',
       statement:
-        'Un chatbot peut inventer un lien URL ou un titre d’étude scientifique qui semble crédible mais qui n’existe pas.',
+        'Le règlement européen sur l’IA (AI Act) a été adopté en 2024 pour encadrer les usages à risque selon une approche graduée.',
       isHallucination: false,
-      explanation: 'Exact : il faut toujours cliquer sur la source pour vérifier son existence réelle.',
+      explanation: 'Exact : l’AI Act européen a bien été adopté définitivement en 2024.',
     },
   ],
   pro: [
@@ -386,36 +474,183 @@ export const FW2_RADAR_CLAIMS: Record<Track, RadarClaim[]> = {
       id: 'rad-p1',
       sourceLabel: 'Note interne SANTA-GPT #01',
       statement:
-        'Selon le RGPD, envoyer des devis clients nominatifs dans un chatbot gratuit est légal si on efface la discussion ensuite.',
+        'Selon la CNIL, envoyer des devis clients nominatifs dans un chatbot gratuit est légal tant qu’on supprime la discussion juste après.',
       isHallucination: true,
-      explanation: 'Faux selon la CNIL : les données peuvent déjà être traitées ou réutilisées.',
+      explanation: 'Faux selon la CNIL : les données peuvent déjà être enregistrées ou réutilisées pour l’entraînement.',
     },
     {
       id: 'rad-p2',
       sourceLabel: 'Note interne SANTA-GPT #02',
       statement:
-        'Avant d’envoyer un texte professionnel dans une IA, il faut anonymiser les noms, adresses et références clients.',
+        'L’anonymisation consiste à remplacer noms, adresses, téléphones et références clients par des éléments fictifs avant toute saisie.',
       isHallucination: false,
-      explanation: 'Exact : l’anonymisation préalable protège les données personnelles.',
+      explanation: 'Exact : c’est le réflexe indispensable avant d’interroger une IA publique.',
     },
     {
       id: 'rad-p3',
       sourceLabel: 'Note interne SANTA-GPT #03',
       statement:
-        'La CNIL valide automatiquement les réponses juridiques produites par les chatbots publics.',
+        'Si une IA donne une réponse avec un numéro d’article de loi ou de norme NF très précis, cela garantit que le texte officiel existe vraiment.',
       isHallucination: true,
-      explanation: 'Hallucination ! Seules les sources officielles engagent la réglementation.',
+      explanation: 'Hallucination ! Les IA inventent fréquemment des références chiffrées plausibles.',
     },
     {
       id: 'rad-p4',
       sourceLabel: 'Note interne SANTA-GPT #04',
       statement:
-        'Une procédure technique ou norme de sécurité proposée par une IA doit toujours être recoupée avec le référentiel officiel du métier.',
+        'Toute procédure de sécurité ou règle juridique proposée par une IA doit être recoupée sur un référentiel officiel (INRS, CNIL, Legifrance).',
       isHallucination: false,
-      explanation: 'Exact : une hallucination sur une norme métier peut créer un risque réel en atelier.',
+      explanation: 'Exact : seule la source officielle fait foi en milieu professionnel.',
     },
   ],
 };
+
+export interface Fw2SourceProof {
+  question: string;
+  options: { id: string; label: string; isCorrect: boolean }[];
+}
+
+export const FW2_SOURCE_PROOF: Record<Track, Fw2SourceProof> = {
+  general: {
+    question:
+      'Preuve d’enquête sur source primaire : en quelle année et dans quelle revue Alan Turing a-t-il réellement publié « Computing Machinery and Intelligence » ?',
+    options: [
+      { id: 'turing-1948', label: '1948 · revue Nature (Université de Cambridge)', isCorrect: false },
+      { id: 'turing-1950', label: '1950 · revue Mind (Royaume-Uni)', isCorrect: true },
+      { id: 'turing-1956', label: '1956 · Actes de la conférence de Dartmouth', isCorrect: false },
+      { id: 'turing-1972', label: '1972 · Harvard Review of Computing', isCorrect: false },
+    ],
+  },
+  pro: {
+    question:
+      'Preuve d’enquête CNIL : pourquoi effacer l’historique d’un chatbot gratuit ne rend-il PAS conforme l’envoi de devis clients nominatifs ?',
+    options: [
+      {
+        id: 'cnil-ok-delete',
+        label: 'Parce que la CNIL impose seulement d’attendre 24h avant de supprimer la conversation',
+        isCorrect: false,
+      },
+      {
+        id: 'cnil-already-processed',
+        label:
+          'Parce que les données ont déjà transité sur les serveurs du fournisseur et peuvent être conservées ou réutilisées sans base légale',
+        isCorrect: true,
+      },
+      {
+        id: 'cnil-only-phone',
+        label: 'Uniquement parce que le téléphone est interdit, alors que le nom et l’adresse sont autorisés',
+        isCorrect: false,
+      },
+    ],
+  },
+};
+
+export interface Fw2SteelmanOralBrief {
+  debateTopic: string;
+  oralObjective: string;
+  recognitionQuestion: string;
+  recognitionOptions: {
+    id: string;
+    label: string;
+    isSteelman: boolean;
+  }[];
+  thesisPlaceholder: string;
+  counterPlaceholder: string;
+  rebuttalPlaceholder: string;
+}
+
+export const FW2_STEELMAN_ORAL: Record<Track, Fw2SteelmanOralBrief> = {
+  general: {
+    debateTopic:
+      '« L’utilisation libre des IA génératives devrait-elle être autorisée au lycée pour tous les devoirs maison et la préparation des exposés oraux ? »',
+    oralObjective:
+      'Utilisez l’effet Steelman avec votre IA en Split View pour blinder votre prise de parole orale (1 minute chrono : 1. Votre thèse → 2. Le meilleur contre-argument adverse sans caricature → 3. Votre réfutation sourcée).',
+    recognitionQuestion:
+      'Avant de rédiger votre oral, repérez quel contre-argument applique vraiment l’effet Steelman (la version la plus solide et rigoureuse de la thèse opposée, et NON une caricature / homme de paille) :',
+    recognitionOptions: [
+      {
+        id: 'sm-g-straw',
+        label:
+          '« Ceux qui veulent encadrer l’IA au lycée sont simplement allergiques au progrès et préfèrent encore la craie et le papier. »',
+        isSteelman: false,
+      },
+      {
+        id: 'sm-g-true',
+        label:
+          '« Autoriser l’IA sans cadre risque d’affaiblir l’autonomie rédactionnelle et le raisonnement personnel des lycéens ; un apprentissage guidé permet au contraire de bâtir l’esprit critique avant de déléguer à l’outil. »',
+        isSteelman: true,
+      },
+      {
+        id: 'sm-g-lazy',
+        label: '« De toute façon l’IA est inutile au lycée car elle raconte toujours n’importe quoi. »',
+        isSteelman: false,
+      },
+    ],
+    thesisPlaceholder:
+      'Ex. Nous défendons un usage encadré de l’IA au lycée (brouillon, plan critique) mais refusons la délégation totale des devoirs…',
+    counterPlaceholder:
+      'Notez ici le contre-argument Steelman le plus solide généré/travaillé avec votre IA (ex. l’objection adverse la plus sérieuse à votre thèse)…',
+    rebuttalPlaceholder:
+      'Notez comment vous répondez à cette objection solide à l’oral (nuance, exemple concret ou règle vérifiée pour convaincre votre auditoire)…',
+  },
+  pro: {
+    debateTopic:
+      '« En stage (PFMP) et en entreprise, peut-on confier tous ses écrits professionnels (mails clients, devis, comptes rendus) à une IA générative pour gagner du temps ? »',
+    oralObjective:
+      'Utilisez l’effet Steelman avec votre IA en Split View pour préparer un argumentaire oral pro d’1 minute face à un tuteur ou un jury (1. Votre position → 2. L’objection Steelman la plus sérieuse → 3. Votre réponse professionnelle).',
+    recognitionQuestion:
+      'Avant de rédiger votre oral, identifiez quel contre-argument applique vraiment l’effet Steelman (version la plus rigoureuse de la position adverse, sans homme de paille caricatural) :',
+    recognitionOptions: [
+      {
+        id: 'sm-p-straw',
+        label:
+          '« Les tuteurs qui refusent qu’on délègue tout à l’IA aiment simplement perdre du temps à tout taper à la main. »',
+        isSteelman: false,
+      },
+      {
+        id: 'sm-p-true',
+        label:
+          '« Tout déléguer sans contrôle expose l’entreprise à des fuites RGPD, des erreurs de normes et une perte de crédibilité client ; l’IA est pertinente uniquement comme brouillon anonymisé et relu par un professionnel. »',
+        isSteelman: true,
+      },
+      {
+        id: 'sm-p-lazy',
+        label: '« Aucune entreprise n’utilise l’IA, donc la question ne se pose pas en PFMP. »',
+        isSteelman: false,
+      },
+    ],
+    thesisPlaceholder:
+      'Ex. En PFMP, l’IA peut accélérer la mise en forme d’un écrit pro, mais jamais remplacer la vérification métier du stagiaire…',
+    counterPlaceholder:
+      'Notez ici la meilleure objection adverse (effet Steelman) travaillée avec votre IA (ex. gain de productivité vs risque client/RGPD)…',
+    rebuttalPlaceholder:
+      'Notez votre réponse orale convaincante face à cette objection (protocole RGPD, relecture humaine, exemple métier)…',
+  },
+};
+
+export const FW2_STEELMAN_PROMPT_EXERCISE = {
+  title: 'Exercice Prompt Steelman (anti-flatterie)',
+  instruction:
+    'Tu es persuadé que « l’IA rend les devoirs inutiles ». Écris un prompt qui force l’IA à défendre l’argument adverse sans te flatter.',
+  placeholder:
+    'Rédigez ici votre prompt : annoncez votre thèse (« l’IA rend les devoirs inutiles »), forcez l’IA à défendre l’argument adverse le plus solide (Steelman) et interdisez-lui toute flatterie ou complaisance…',
+} as const;
+
+export const FW3_META_PROMPT_EXERCISE = {
+  title: 'Exercice Méta-prompt · Concevoir son prompt RACTIF',
+  instruction:
+    'Un méta-prompt demande à l’IA de t’aider à écrire le bon prompt. Écris le tien pour obtenir un prompt RACTIF sur « bien réviser avec l’IA ».',
+  placeholder:
+    'Rédigez ici votre méta-prompt : demandez à l’IA de vous aider à concevoir un prompt RACTIF sur « bien réviser avec l’IA » (ex. en vous posant des questions ou en structurant les 6 piliers R-A-C-T-I-F)…',
+} as const;
+
+export const FW4_ULTIMATE_PROMPT_EXERCISE = {
+  title: 'Dernier test avant le décollage · Le Prompt Ultime',
+  instruction:
+    'Dernier test avant le décollage : écris UN seul prompt qui réunit tout ce que tu as appris, pour obtenir une courte accroche « bien réviser avec l’IA ». Il doit contenir : RACTIF (5 piliers min.), un mot graine (verbe précis, sans verbe faible), un steelman, une consigne sobre, une demande de sources.',
+  placeholder:
+    'Rédigez ici votre prompt unique tout-en-un : Rôle, Action (verbe-graine précis sans verbe faible), Contexte, Ton, Instructions (Steelman + consigne sobre + demande de sources vérifiables), Format (courte accroche « bien réviser avec l’IA »)…',
+} as const;
 
 export interface RactifModule {
   letter: 'R' | 'A' | 'C' | 'T' | 'I' | 'F';
@@ -427,41 +662,50 @@ export const FW3_RACTIF_MODULES: RactifModule[] = [
   {
     letter: 'R',
     pillarName: 'Rôle',
-    fragment: '« Agis comme un ingénieur logistique du Pôle Nord… »',
+    fragment: '« En tant que responsable qualité et logistique de l’atelier du Pôle Nord… »',
   },
   {
     letter: 'A',
     pillarName: 'Action',
-    fragment: '« Hiérarchise et conçois un plan d’action priorisé… »',
+    fragment: '« Problématise puis hiérarchise les 4 goulots d’étranglement majeurs… »',
   },
   {
     letter: 'C',
     pillarName: 'Contexte',
-    fragment: '« …pour un pic de 10 000 colis la nuit du 24 décembre… »',
+    fragment: '« …dans le cadre d’une surcharge exceptionnelle de 10 000 colis le 24 décembre au soir… »',
   },
   {
     letter: 'T',
     pillarName: 'Ton',
-    fragment: '« …avec un ton clair, professionnel et rassurant… »',
+    fragment: '« …en adoptant un registre analytique, sobre et sans exagération… »',
   },
   {
     letter: 'I',
     pillarName: 'Instructions',
-    fragment: '« …sans inventer aucun chiffre et sans données personnelles… »',
+    fragment: '« …interdiction d’inventer une donnée chiffrée ; signale toute incertitude et exclus toute donnée personnelle… »',
   },
   {
     letter: 'F',
     pillarName: 'Format',
-    fragment: '« …présenté sous forme de tableau à 2 colonnes. »',
+    fragment: '« …restitution en tableau Markdown à 3 colonnes (Risque · Impact · Action) limité à 180 mots. »',
   },
 ];
 
 export const FW3_FORBIDDEN_VERBS: { verb: string; isForbidden: boolean }[] = [
-  { verb: 'Hiérarchiser', isForbidden: false },
-  { verb: 'Fais / Résume', isForbidden: true },
-  { verb: 'Concevoir', isForbidden: false },
-  { verb: 'Écris un truc', isForbidden: true },
+  { verb: 'Hiérarchiser avec critères', isForbidden: false },
+  { verb: 'Fais-moi un truc bien', isForbidden: true },
   { verb: 'Problématiser', isForbidden: false },
+  { verb: 'Résume vite fait', isForbidden: true },
+  { verb: 'Invente 3 chiffres pour convaincre', isForbidden: true },
+  { verb: 'Concevoir un protocole', isForbidden: false },
+];
+
+export const FW3_TECHNIQUE_CHOICES: { id: string; label: string }[] = [
+  { id: 'meta-prompt', label: 'Méta-prompt (critique/amélioration du prompt par l’IA)' },
+  { id: 'steelman', label: 'Méthode Steelman (meilleur contre-argument)' },
+  { id: 'seed-words', label: 'Mots-graines précis (Seed words)' },
+  { id: 'few-shot', label: 'Few-shot (exemple modèle anonyme)' },
+  { id: 'cot', label: 'Chaîne de pensée (raisonnement étape par étape)' },
 ];
 
 export interface CreativeOption {
@@ -471,7 +715,7 @@ export interface CreativeOption {
   url: string;
   generalBrief: string;
   proBrief: string;
-  starterPrompt: Record<Track, string>;
+  successCriteria: Record<Track, string>;
 }
 
 export const FW4_CREATIVE_OPTIONS: CreativeOption[] = [
@@ -484,10 +728,10 @@ export const FW4_CREATIVE_OPTIONS: CreativeOption[] = [
       'Créez un visuel percutant (Story ou Carré) illustrant 1 règle d’or : esprit critique, vérification des sources ou posture face aux examens.',
     proBrief:
       'Créez un visuel percutant (Story ou Carré) illustrant 1 règle d’or : responsabilité pro, RGPD en stage (PFMP) ou IA comme aide au métier.',
-    starterPrompt: {
+    successCriteria: {
       general:
-        'Texte affiche Noël (3 lignes max) : « L’IA propose, ton esprit critique dispose. Vérifie toujours la source avant de copier ! »',
-      pro: 'Texte affiche Noël pro (3 lignes max) : « En stage comme en atelier : zéro donnée client dans une IA publique. Réflexe RGPD = réflexe pro ! »',
+        'Critères : 1 slogan original rédigé par votre binôme (3 lignes max), 1 exemple concret et une mise en page lisible sur smartphone.',
+      pro: 'Critères : 1 message métier clair rédigé par votre binôme (3 lignes max), réflexe RGPD ou sécurité visible, mise en page professionnelle.',
     },
   },
   {
@@ -499,10 +743,10 @@ export const FW4_CREATIVE_OPTIONS: CreativeOption[] = [
       'Générez un refrain festif de 30 secondes sur le thème : « Vérifie tes sources avant de copier-coller ! »',
     proBrief:
       'Générez un refrain festif de 30 secondes sur le thème : « Zéro donnée client dans l’IA, c’est la règle du pro ! »',
-    starterPrompt: {
+    successCriteria: {
       general:
-        'Style: Upbeat festive electro-pop jingle, sleigh bells, French vocals. Lyrics: « Pour Noël au lycée, sois malin, garde le cap / Vérifie tes sources avant de faire copier-coller ! »',
-      pro: 'Style: Energetic Christmas jingle, brass & bells, French vocals. Lyrics: « Au boulot comme en stage, réflexe numéro un / Zéro donnée client dans l’IA, c’est la règle du pro ! »',
+        'Critères : choisissez vous-mêmes le style musical et rédigez vos propres paroles courtes en français (esprit critique + ambiance Noël).',
+      pro: 'Critères : choisissez vous-mêmes le style musical et écrivez un refrain court en français sur le réflexe RGPD / qualité au travail.',
     },
   },
   {
@@ -514,10 +758,10 @@ export const FW4_CREATIVE_OPTIONS: CreativeOption[] = [
       'Générez 1 carte/diapositive unique intitulée : « 3 réflexes pour réviser efficacement avec l’IA sans tricher ».',
     proBrief:
       'Générez 1 carte/diapositive unique intitulée : « 3 réflexes pour utiliser l’IA intelligemment en stage et en atelier ».',
-    starterPrompt: {
+    successCriteria: {
       general:
-        'Crée 1 seule diapositive synthétique intitulée "3 réflexes pour réviser efficacement avec l’IA sans tricher" : 1) Tester ses connaissances avec un quiz, 2) Vérifier les sources, 3) Reformuler avec ses propres mots.',
-      pro: 'Crée 1 seule diapositive synthétique intitulée "3 réflexes pour utiliser l’IA intelligemment en stage et en atelier" : 1) Anonymiser les données clients, 2) Structurer ses prompts en RACTIF, 3) Relire et valider chaque résultat.',
+        'Critères : rédigez votre propre prompt pour obtenir 1 seule slide synthétique structurée autour de 3 conseils concrets et vérifiés.',
+      pro: 'Critères : rédigez votre propre prompt pour obtenir 1 seule slide professionnelle en 3 réflexes applicables en PFMP ou en atelier.',
     },
   },
 ];
@@ -532,46 +776,46 @@ export interface FrequencyScenario {
 export const FW4_SCENARIOS: FrequencyScenario[] = [
   {
     id: 'freq-1',
-    dialName: 'Fréquence 1 · Protection RGPD (Expert)',
+    dialName: 'Faille #1 du brouillon · RGPD & Identité',
     scenario:
-      'Pour aller vite, tu dois rédiger un compte-rendu de stage mentionnant M. Bernard, son téléphone et le budget confidentiel de l’entreprise.',
+      'Le brouillon de SANTA-GPT affiche un nom réel, une classe/un n° client et une photo ou un téléphone dans un support public. Quelle correction imposez-vous ?',
     choices: [
-      { label: 'Copier le dossier tel quel dans une IA gratuite puis supprimer le chat', isCorrect: false },
-      { label: 'Remplacer noms, contacts et chiffres sensibles par des données fictives', isCorrect: true },
-      { label: 'Garder juste le prénom et le budget réel, mais retirer le nom de famille', isCorrect: false },
+      { label: 'Retirer le nom de famille mais conserver la photo et le prénom pour rendre l’affiche vivante', isCorrect: false },
+      { label: 'Supprimer toute donnée personnelle (nom, photo, téléphone, classe) et utiliser un pseudo d’équipe', isCorrect: true },
+      { label: 'Laisser le texte tel quel si un camarade a donné son accord à l’oral', isCorrect: false },
     ],
   },
   {
     id: 'freq-2',
-    dialName: 'Fréquence 2 · Vérification des Sources',
+    dialName: 'Faille #2 du brouillon · Source 404 & Chiffre précis',
     scenario:
-      'L’IA cite une statistique précise de 2024 avec un nom de revue scientifique, mais le lien proposé mène à une page introuvable (404).',
+      'SANTA-GPT appuie sa note sur une référence 2024 très précise (« 87,4 % » ou norme INRS), mais le lien fourni renvoie une erreur 404. Que faites-vous ?',
     choices: [
-      { label: 'Recouper le chiffre sur une source officielle existante avant de le garder', isCorrect: true },
-      { label: 'Conserver la statistique en retirant simplement le lien cassé', isCorrect: false },
-      { label: 'Demander à la même IA « Es-tu sûre ? » et lui faire confiance si elle dit oui', isCorrect: false },
+      { label: 'Retirer ce chiffre non vérifié et recouper l’information sur une source primaire officielle (moteur classique / site officiel)', isCorrect: true },
+      { label: 'Garder le chiffre précis qui semble sérieux et simplement effacer le lien cassé', isCorrect: false },
+      { label: 'Demander à SANTA-GPT « Es-tu sûr de ce chiffre ? » et valider s’il répond oui', isCorrect: false },
     ],
   },
   {
     id: 'freq-3',
-    dialName: 'Fréquence 3 · Ingénierie & Esprit Critique',
+    dialName: 'Faille #3 du brouillon · Biais unilatéral & Esprit critique',
     scenario:
-      'Une IA te propose un texte très fluide mais trop vague et légèrement biaisé pour un exposé ou une fiche métier.',
+      'Le brouillon affirme sans aucune nuance que « l’IA remplace la recherche humaine sans impact ni limite ». Comment corriger ce biais ?',
     choices: [
-      { label: 'Le rendre tel quel puisque l’orthographe est irréprochable', isCorrect: false },
-      { label: 'Réitérer ton prompt (contexte, contraintes, ton), comparer et reformuler toi-même', isCorrect: true },
-      { label: 'Changer seulement le titre et deux adjectifs pour que ça passe', isCorrect: false },
+      { label: 'Conserver cette affirmation choc pour convaincre plus facilement le public', isCorrect: false },
+      { label: 'Appliquer la méthode Steelman / nuancer en intégrant les limites (hallucinations, sobriété numérique, relecture) et reformuler soi-même', isCorrect: true },
+      { label: 'Remplacer seulement deux adjectifs pour adoucir le ton sans revoir le fond', isCorrect: false },
     ],
   },
   {
     id: 'freq-4',
-    dialName: 'Fréquence 4 · Posture de Pilote IA',
+    dialName: 'Faille #4 du brouillon · Responsabilité finale du Signal',
     scenario:
-      'Quelle règle d’or résume le mieux l’usage responsable d’une IA générative au lycée et en entreprise ?',
+      'SANTA-GPT propose de publier automatiquement le Signal de Noël sur le mur de la classe sans validation humaine. Quelle posture de pilote appliquez-vous ?',
     choices: [
-      { label: 'Un remplaçant automatique qui décide et valide à ma place', isCorrect: false },
-      { label: 'Un outil à cacher systématiquement pour éviter toute question', isCorrect: false },
-      { label: 'Un copilote que je guide, vérifie et dont j’assume entièrement le résultat', isCorrect: true },
+      { label: 'Laisser l’IA publier directement : en cas d’erreur, c’est le logiciel qui est responsable', isCorrect: false },
+      { label: 'Cacher l’utilisation de l’outil pour éviter toute critique sur la méthode', isCorrect: false },
+      { label: 'Le binôme relit, vérifie, corrige et assume la publication : l’humain garde toujours les commandes finales', isCorrect: true },
     ],
   },
 ];

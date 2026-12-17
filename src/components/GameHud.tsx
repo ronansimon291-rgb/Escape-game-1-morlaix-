@@ -10,6 +10,7 @@ import {
   ShieldAlert,
   Volume2,
   VolumeX,
+  Wrench,
 } from 'lucide-react';
 import { FIREWALL_BRIEFS } from '../game/data';
 import { formatTimeMMSS } from '../game/engine';
@@ -20,6 +21,7 @@ interface GameHudProps {
   state: GameState;
   onToggleSound: () => void;
   onOpenRules: () => void;
+  onOpenToolbox: () => void;
   onOpenSkills: () => void;
   onOpenPodium: () => void;
   onPause: () => void;
@@ -31,6 +33,7 @@ export const GameHud: React.FC<GameHudProps> = ({
   state,
   onToggleSound,
   onOpenRules,
+  onOpenToolbox,
   onOpenSkills,
   onOpenPodium,
   onPause,
@@ -189,6 +192,18 @@ export const GameHud: React.FC<GameHudProps> = ({
               className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-[#11243E] hover:bg-[#1A3354] border border-sky-200/15 text-slate-200 transition-colors focus-visible:outline-2 focus-visible:outline-[#F4B400]"
             >
               <BookOpen className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.currentTarget.blur();
+                onOpenToolbox();
+              }}
+              aria-label="Boîte à outils et techniques IA"
+              title="Boîte à outils IA (Méta-prompt, Steelman, Mots-graines…)"
+              className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-[#11243E] hover:bg-[#1A3354] border border-sky-200/15 text-[#F4B400] transition-colors focus-visible:outline-2 focus-visible:outline-[#F4B400]"
+            >
+              <Wrench className="w-4 h-4" />
             </button>
             <button
               type="button"

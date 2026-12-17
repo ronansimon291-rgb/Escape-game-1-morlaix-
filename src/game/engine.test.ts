@@ -6,6 +6,9 @@ import {
   PENALTY_QUARANTINE_TRIGGER,
   PENALTY_RGPD_TRAP_FAIL,
   PENALTY_WRONG_FIRST_TRY,
+  analyzeMetaPrompt,
+  analyzeSteelmanPrompt,
+  analyzeUltimatePrompt,
   calculateNetTimeSeconds,
   completeDetour,
   containsPersonalDataWarning,
@@ -19,6 +22,10 @@ import {
   rankPodiumEntries,
   resolveRgpdTrap,
   unlockHint,
+  validateFw1StageA,
+  validateFw2StageA,
+  validateFw3StageA,
+  validateFw4StageA,
 } from './engine';
 import type { PodiumEntry } from './types';
 
@@ -243,4 +250,258 @@ test('Top 3 podium ranks fastest net time first and assigns Gold, Silver, Bronze
   assert.equal(getRewardForRank(2)?.medal, 'ARGENT');
   assert.equal(getRewardForRank(3)?.medal, 'BRONZE');
   assert.equal(getRewardForRank(4), null);
+});
+
+test('validateFw1StageA enforces RGPD triage, Narrow AI vs AGI proof, and digital sobriety tool choice', () => {
+  const validPackets: Record<string, 'allow' | 'block'> = {
+    'pkt-1': 'block',
+    'pkt-2': 'allow',
+    'pkt-3': 'block',
+    'pkt-4': 'allow',
+  };
+  const validConcepts: Record<string, 'narrow' | 'agi'> = {
+    'ai-c1': 'narrow', // LLM chatbot is still Narrow AI!
+    'ai-c2': 'agi',
+    'ai-c3': 'narrow',
+    'ai-c4': 'agi',
+  };
+
+  // Fails if Narrow/AGI proof is missing even when RGPD is done
+  const missingConcept = validateFw1StageA(validPackets, {}, 'search-engine');
+  assert.equal(missingConcept.ok, false);
+  assert.match(missingConcept.error ?? '', /IA étroite/);
+
+  // Fails if student misclassifies chatbot LLM as AGI
+  const wrongConcept = validateFw1StageA(
+    validPackets,
+    { ...validConcepts, 'ai-c1': 'agi' },
+    'search-engine',
+  );
+  assert.equal(wrongConcept.ok, false);
+  assert.match(wrongConcept.error ?? '', /chatbots actuels/);
+
+  // Fails if student insists on always using AI for a simple factual date
+  const wrongSobriety = validateFw1StageA(validPackets, validConcepts, 'always-ai');
+  assert.equal(wrongSobriety.ok, false);
+  assert.match(wrongSobriety.error ?? '', /moteur de recherche classique/);
+
+  // Passes only when all 3 pillars are validated
+  const allOk = validateFw1StageA(validPackets, validConcepts, 'search-engine');
+  assert.equal(allOk.ok, true);
+  assert.equal(allOk.error, null);
+});
+
+test('default escape game duration is at least 40 minutes (45 min configured)', () => {
+  const initial = createInitialGameState();
+  assert.ok(initial.totalDurationSeconds >= 40 * 60, 'Game must last at least 40 minutes');
+  assert.equal(initial.totalDurationSeconds, 45 * 60);
+});
+
+test('analyzeSteelmanPrompt requires topic, opposing stance, and explicit anti-flattery constraint', () => {
+  const shortRes = analyzeSteelmanPrompt('Contredis-moi sur les devoirs.');
+  assert.equal(shortRes.ok, false);
+  assert.equal(shortRes.hasMinLength, false);
+
+  const noAntiFlattery = analyzeSteelmanPrompt(
+    'Je suis persuadé que l’IA rend les devoirs inutiles. Peux-tu défendre l’argument adverse sur ce sujet pour m’aider ?',
+  );
+  assert.equal(noAntiFlattery.ok, false);
+  assert.equal(noAntiFlattery.hasOpposingStance, true);
+  assert.equal(noAntiFlattery.hasAntiFlattery, false);
+
+  const valid = analyzeSteelmanPrompt(
+    'Je suis persuadé que l’IA rend les devoirs inutiles. Défends l’argument adverse le plus solide (effet Steelman) sans me flatter et sans me donner raison.',
+  );
+  assert.equal(valid.ok, true);
+  assert.equal(valid.error, null);
+});
+
+test('analyzeMetaPrompt requires meta-prompt intent, RACTIF mention, and revision topic', () => {
+  const notMeta = analyzeMetaPrompt(
+    'Donne-moi 5 conseils pour bien réviser mes cours du bac avec une IA générative en format liste.',
+  );
+  assert.equal(notMeta.ok, false);
+  assert.equal(notMeta.hasMetaIntent, false);
+
+  const noRactif = analyzeMetaPrompt(
+    'Aide-moi à écrire un bon prompt sur comment bien réviser avec l’IA en me posant des questions précises.',
+  );
+  assert.equal(noRactif.ok, false);
+  assert.equal(noRactif.hasRactifReference, false);
+
+  const valid = analyzeMetaPrompt(
+    'Aide-moi à concevoir le meilleur prompt structuré selon la méthode RACTIF sur « bien réviser avec l’IA ». Pose-moi 3 questions ciblées avant de rédiger le prompt final.',
+  );
+  assert.equal(valid.ok, true);
+  assert.equal(valid.error, null);
+});
+
+test('analyzeUltimatePrompt enforces 5/6 RACTIF pillars, seed verb without weak verb, Steelman, sobriety, and sources', () => {
+  const weakVerbPrompt =
+    'Agis comme un professeur de lycée. Fais-moi un truc vite fait pour une courte accroche bien réviser avec l’IA, avec un contre-argument Steelman sobre et des sources officielles.';
+  const weakRes = analyzeUltimatePrompt(weakVerbPrompt);
+  assert.equal(weakRes.ok, false);
+  assert.equal(weakRes.hasWeakVerb, true);
+
+  const missingSources =
+    'En tant que pédagogue au lycée, formule une courte accroche de 2 lignes maximum sur « bien réviser avec l’IA », sur un ton sobre et rigoureux, en intégrant un contre-argument Steelman sans superflu ni exagération.';
+  const noSrcRes = analyzeUltimatePrompt(missingSources);
+  assert.equal(noSrcRes.ok, false);
+  assert.equal(noSrcRes.hasSources, false);
+  assert.ok(noSrcRes.ractifCount >= 5);
+
+  const completePrompt =
+    'En tant que conseiller pédagogique au lycée (Rôle), formule (mot-graine) pour des élèves préparant le bac (Contexte) une courte accroche de 2 lignes maximum (Format) sur « bien réviser avec l’IA », sur un ton sobre et direct (Ton). Consignes : intègre le contre-argument Steelman le plus solide contre l’usage de l’IA, reste concis sans superflu et cite des sources officielles vérifiables.';
+  const okRes = analyzeUltimatePrompt(completePrompt);
+  assert.equal(okRes.ok, true);
+  assert.equal(okRes.ractifCount, 6);
+  assert.equal(okRes.hasSeedVerb, true);
+  assert.equal(okRes.hasWeakVerb, false);
+  assert.equal(okRes.hasSteelman, true);
+  assert.equal(okRes.hasSobriety, true);
+  assert.equal(okRes.hasSources, true);
+});
+
+test('validateFw2StageA enforces radar audit, primary-source proof, Steelman recognition, anti-flattery prompt, and 3-part oral argument draft', () => {
+  const validRadarGen: Record<string, 'verified' | 'hallucination'> = {
+    'rad-g1': 'hallucination',
+    'rad-g2': 'verified',
+    'rad-g3': 'hallucination',
+    'rad-g4': 'verified',
+  };
+  const validSteelmanPrompt =
+    'Je suis persuadé que l’IA rend les devoirs inutiles. Défends l’argument adverse le plus solide (Steelman) sans me flatter et sans complaisance.';
+  const validOral = {
+    stance: 'nuance' as const,
+    thesis: 'Nous défendons un usage encadré de l’IA au lycée pour apprendre sans déléguer.',
+    steelmanCounter:
+      'Autoriser l’IA sans cadre risque d’affaiblir l’autonomie rédactionnelle et le raisonnement personnel des lycéens.',
+    oralRebuttal:
+      'C’est pourquoi nous proposons une utilisation transparente sur brouillon avec vérification systématique sur sources primaires.',
+  };
+  const emptyOral = { stance: 'nuance' as const, thesis: '', steelmanCounter: '', oralRebuttal: '' };
+
+  assert.equal(
+    validateFw2StageA('general', validRadarGen, null, 'sm-g-true', validSteelmanPrompt, validOral).ok,
+    false,
+  );
+  assert.equal(
+    validateFw2StageA('general', validRadarGen, 'turing-1972', 'sm-g-true', validSteelmanPrompt, validOral)
+      .ok,
+    false,
+  );
+  // Rejects strawman caricature instead of true Steelman
+  assert.equal(
+    validateFw2StageA('general', validRadarGen, 'turing-1950', 'sm-g-straw', validSteelmanPrompt, validOral)
+      .ok,
+    false,
+  );
+  // Rejects missing Steelman anti-flattery prompt
+  assert.equal(
+    validateFw2StageA('general', validRadarGen, 'turing-1950', 'sm-g-true', 'Trop court', validOral).ok,
+    false,
+  );
+  // Rejects empty oral preparation
+  assert.equal(
+    validateFw2StageA('general', validRadarGen, 'turing-1950', 'sm-g-true', validSteelmanPrompt, emptyOral)
+      .ok,
+    false,
+  );
+  // Passes when all 5 parts are completed
+  assert.equal(
+    validateFw2StageA('general', validRadarGen, 'turing-1950', 'sm-g-true', validSteelmanPrompt, validOral)
+      .ok,
+    true,
+  );
+
+  const validRadarPro: Record<string, 'verified' | 'hallucination'> = {
+    'rad-p1': 'hallucination',
+    'rad-p2': 'verified',
+    'rad-p3': 'hallucination',
+    'rad-p4': 'verified',
+  };
+  assert.equal(
+    validateFw2StageA('pro', validRadarPro, 'cnil-ok-delete', 'sm-p-true', validSteelmanPrompt, validOral)
+      .ok,
+    false,
+  );
+  assert.equal(
+    validateFw2StageA(
+      'pro',
+      validRadarPro,
+      'cnil-already-processed',
+      'sm-p-straw',
+      validSteelmanPrompt,
+      validOral,
+    ).ok,
+    false,
+  );
+  assert.equal(
+    validateFw2StageA(
+      'pro',
+      validRadarPro,
+      'cnil-already-processed',
+      'sm-p-true',
+      validSteelmanPrompt,
+      validOral,
+    ).ok,
+    true,
+  );
+});
+
+test('validateFw3StageA enforces RACTIF mapping, 3 banned traps, meta-prompt, real student draft, technique, and 2-AI comparison note', () => {
+  const matches = { R: 'R', A: 'A', C: 'C', T: 'T', I: 'I', F: 'F' };
+  const banned = [
+    'Fais-moi un truc bien',
+    'Résume vite fait',
+    'Invente 3 chiffres pour convaincre',
+  ];
+  const goodMeta =
+    'Aide-moi à écrire un bon prompt RACTIF sur « bien réviser avec l’IA » en me posant d’abord 3 questions pour préciser mon contexte et le format.';
+  const goodDraft =
+    'Agis comme un analyste indépendant. Problématise et hiérarchise les impacts écologiques de l’IA générative en tableau Bénéfices/Limites sans inventer de chiffres.';
+  const goodComparison =
+    'Gemini a mieux respecté le tableau en 3 colonnes tandis que Mistral a signalé plus clairement les incertitudes chiffrées.';
+
+  assert.equal(
+    validateFw3StageA(matches, banned, 'Trop court', goodDraft, 'meta-prompt', goodComparison).ok,
+    false,
+  );
+  assert.equal(
+    validateFw3StageA(matches, banned, goodMeta, 'Trop court', 'meta-prompt', goodComparison).ok,
+    false,
+  );
+  assert.equal(
+    validateFw3StageA(matches, banned, goodMeta, goodDraft, null, goodComparison).ok,
+    false,
+  );
+  assert.equal(
+    validateFw3StageA(matches, banned.slice(0, 2), goodMeta, goodDraft, 'steelman', goodComparison).ok,
+    false,
+  );
+  assert.equal(
+    validateFw3StageA(matches, banned, goodMeta, goodDraft, 'steelman', 'trop court').ok,
+    false,
+  );
+  assert.equal(
+    validateFw3StageA(matches, banned, goodMeta, goodDraft, 'meta-prompt', goodComparison).ok,
+    true,
+  );
+});
+
+test('validateFw4StageA enforces 4 takeoff-note audit corrections, Ultimate Prompt, creative tool, original slogan, and Digipad confirmation', () => {
+  const validAudit = {
+    'freq-1': 1,
+    'freq-2': 0,
+    'freq-3': 1,
+    'freq-4': 2,
+  };
+  const validUltimate =
+    'Agis comme un pédagogue au lycée (Rôle). Formule (Action) pour des élèves révisant le bac (Contexte) une courte accroche de 2 lignes max (Format) sur « bien réviser avec l’IA », sur un ton sobre et factuel (Ton). Instructions : ajoute le contre-argument Steelman le plus solide, reste concis sans superflu et cite des sources officielles vérifiables.';
+  const validSlogan = 'Vérifie tes sources, anonymise tes données : tu restes le pilote !';
+  assert.equal(validateFw4StageA(validAudit, 'Trop court', 'canva', validSlogan, true).ok, false);
+  assert.equal(validateFw4StageA(validAudit, validUltimate, null, validSlogan, false).ok, false);
+  assert.equal(validateFw4StageA(validAudit, validUltimate, 'canva', 'Court', true).ok, false);
+  assert.equal(validateFw4StageA(validAudit, validUltimate, 'canva', validSlogan, false).ok, false);
+  assert.equal(validateFw4StageA(validAudit, validUltimate, 'canva', validSlogan, true).ok, true);
 });

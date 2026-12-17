@@ -26,6 +26,7 @@ interface TitleScreenProps {
   onTrackChange: (track: Track) => void;
   onStart: () => void;
   onOpenRules: () => void;
+  onOpenToolbox: () => void;
   onOpenSkills: () => void;
   onOpenTeacherPodium: () => void;
 }
@@ -40,6 +41,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   onTrackChange,
   onStart,
   onOpenRules,
+  onOpenToolbox,
   onOpenSkills,
   onOpenTeacherPodium,
 }) => {
@@ -62,6 +64,15 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onOpenToolbox}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#11243E]/90 hover:bg-[#1A3354] border border-sky-200/20 text-slate-100 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4B400]"
+          >
+            <Wrench className="w-4 h-4 text-[#F4B400]" />
+            <span>Boîte à outils IA</span>
+          </button>
+
           <button
             type="button"
             onClick={onOpenSkills}
